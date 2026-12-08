@@ -1,0 +1,30 @@
+# pdf-form-filler
+
+> Zero-dependency Python 3.11+ tool that batch-fills PDF forms from CSV/JSON data tables: define fields and validation rules once, generate one validated, print-ready filled PDF per data row, and get a report of every success and failure.
+
+## What it does
+
+- Field definitions with type (text/number/date), required, length, regex pattern and numeric range rules, loaded from JSON.
+- Per-row validation that collects every problem (missing required value, bad number, impossible date, pattern mismatch) and reports it by row and field.
+- A from-scratch PDF 1.4 writer (standard library only) that lays labels and values onto A4 pages: automatic flow layout with wrapping and pagination, or fixed x/y positions on page 1.
+- Batch generation from CSV or JSON: template file naming such as {name}_{date}.pdf, filesystem sanitisation, and automatic -2/-3 suffixes on name conflicts.
+- A batch report with total/succeeded/failed counts, per-row failure reasons, the output file manifest, and warnings for characters outside WinAnsi.
+- AcroForm field-name discovery for uncompressed PDFs, to bootstrap a field spec from an existing form template.
+
+## Capability boundary
+
+It generates new filled PDFs; it does not edit interactive AcroForm fields inside an existing PDF, does not handle encrypted or compressed-object-stream PDFs, and renders text with built-in Helvetica in WinAnsiEncoding (characters outside WinAnsi are replaced with ? and reported).
+
+## Typical scenarios
+
+- Batch certificates, contracts, payment notices and delivery notes generated from a spreadsheet.
+- Office automation pipelines that turn CSV/JSON exports into per-person PDF documents.
+- Form processing where bad rows must be rejected with reasons instead of silently producing broken documents.
+
+## Install
+
+pip install pdf-form-filler (or run from source with PYTHONPATH=src; Python 3.11+, no third-party dependencies).
+
+## Service
+
+Need this wired into your office workflow? Batch document generation services (certificates, contracts, notices, bulk form processing) are available on request.
